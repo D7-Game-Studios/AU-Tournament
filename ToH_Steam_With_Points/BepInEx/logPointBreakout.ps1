@@ -2,8 +2,10 @@
 # Output file
 $outputFile = "c:\Program Files (x86)\Steam\steamapps\common\Among Us - SHI Tourney\BepInEx\ScoreOutput.txt"
 
+$copyFile = "c:\Program Files (x86)\Steam\steamapps\common\Among Us - SHI Tourney\BepInEx\LogCopy.log"
 # Path to the log file
 $logPath = "c:\Program Files (x86)\Steam\steamapps\common\Among Us - SHI Tourney\BepInEx\LogOutput.log"
+
 $log = Get-Content $logPath
 
 # Data structures
@@ -165,4 +167,19 @@ foreach ($player in $players.Keys) {
     $output += "`n$player ($role):`n$breakout`nTotal: $points`n"
 }
 Set-Content -Path $outputFile -Value $output
+
 Write-Host "Point breakout written to $outputFile"
+
+Start-Sleep -Seconds 3
+
+Write-Host "Copying log file to $copyFile..."
+
+Copy-Item -Path $logPath -Destination $copyFile
+
+Start-Sleep -Seconds 3
+
+Write-Host "Clearing log file for new game..."
+
+Remove-Item -Path $logPath
+
+Read-Host -Prompt "Press any key to finish."
